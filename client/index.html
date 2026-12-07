@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- MADE-UP: SEO text and URLs below are placeholders. Replace before going live. -->
+    <title>Billora – GST billing software for shops and small businesses</title>
+    <meta name="description" content="Make GST invoices in seconds, track stock and payments, and keep your books in order. Try Billora free for 7 days." />
+    <meta name="theme-color" content="#0C4A4E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Billora – GST billing software" />
+    <meta property="og:description" content="Bills in seconds. Books in order. Try Billora free for 7 days." />
+    <meta property="og:url" content="https://www.example.com/" />
+    <meta property="og:image" content="https://www.example.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Apply saved theme before paint to avoid a flash. Keep in sync with src/lib/theme.ts
+      try {
+        var t = localStorage.getItem('billora-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

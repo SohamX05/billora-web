@@ -1,0 +1,244 @@
+/* ---------- Logo ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--text);
+}
+.logo__mark {
+  width: 2rem;
+  height: 2rem;
+}
+.logo__word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Navbar ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.nav--scrolled,
+.nav--open {
+  border-bottom-color: var(--line);
+}
+.nav__inner {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.nav__brand {
+  text-decoration: none;
+  border-radius: 10px;
+}
+.nav__links {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: 1rem;
+}
+.nav__link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 550;
+  font-size: 0.9688rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+}
+.nav__link:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.nav__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.theme-toggle,
+.nav__menu-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle:hover,
+.nav__menu-btn:hover {
+  border-color: var(--text-muted);
+}
+.theme-toggle svg,
+.nav__menu-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.nav__menu-btn {
+  display: none;
+}
+.nav__mobile {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.nav__mobile-inner {
+  display: grid;
+  padding-block: 1rem 1.5rem;
+}
+.nav__mobile-link {
+  padding: 0.85rem 0.25rem;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.nav__mobile-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 960px) {
+  .nav__links {
+    display: none;
+  }
+  .nav__menu-btn {
+    display: inline-grid;
+  }
+}
+@media (max-width: 640px) {
+  .nav__hide-sm,
+  .nav__login {
+    display: none;
+  }
+  .nav__inner {
+    gap: 0.75rem;
+  }
+}
+@media (min-width: 961px) {
+  .nav__mobile {
+    display: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: var(--section-y);
+  background: var(--surface-soft);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(3rem, 2.5rem + 3vw, 5rem) 2rem;
+  font-size: 0.9688rem;
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(3, 1fr);
+  gap: 2.5rem;
+}
+.footer__tagline {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.footer__address {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.2rem;
+  font-style: normal;
+  color: var(--text-muted);
+}
+.footer__address a {
+  color: var(--text-muted);
+  width: fit-content;
+}
+.footer__heading {
+  font-family: var(--font-body);
+  font-size: 0.9688rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 0.9rem;
+}
+.footer__col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.footer__col a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.footer__col a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.footer__bottom {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+@media (max-width: 860px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__about {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Floating WhatsApp / chat button ---------- */
+.wa-btn {
+  position: fixed;
+  right: clamp(1rem, 2vw, 1.5rem);
+  bottom: clamp(1rem, 2vw, 1.5rem);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem 0.75rem 0.9rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 10px 30px -10px rgba(12, 74, 78, 0.6);
+}
+.wa-btn:hover {
+  background: var(--accent-hover);
+}
+.wa-btn svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+@media (max-width: 520px) {
+  .wa-btn span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+  .wa-btn {
+    padding: 0.9rem;
+  }
+}

@@ -1,0 +1,10 @@
+.doodle {
+  color: var(--doodle-stroke);
+  width: 4rem;
+  height: 4rem;
+  overflow: visible;
+}
+.doodle .doodle__fill {
+  fill: var(--doodle-fill);
+  stroke: none;
+}
