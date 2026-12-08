@@ -35,6 +35,8 @@
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius-m);
   background: var(--surface-warm);
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-ink-sm);
 }
 .keybox__label {
   font-weight: 650;
@@ -73,12 +75,17 @@
   gap: 1rem;
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius-m);
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-ink-sm);
   background: var(--accent);
   color: var(--on-accent);
   text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
 }
 .dl__main:hover {
   background: var(--accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--line-strong);
 }
 .dl__main strong {
   display: block;
@@ -160,7 +167,8 @@
 .account__login-box {
   padding: clamp(1.25rem, 1rem + 2vw, 2.25rem);
   background: var(--surface-raised);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-ink-lg);
   border-radius: var(--radius-l);
 }
 
@@ -242,7 +250,8 @@
   gap: 1.25rem;
   padding: clamp(1.25rem, 1rem + 2vw, 2.25rem);
   background: var(--surface-raised);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-ink-lg);
   border-radius: var(--radius-l);
 }
 .admin__login-form {
@@ -263,6 +272,8 @@
   padding: 1rem 1.25rem;
   border-radius: var(--radius-m);
   background: var(--surface-warm);
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-ink-sm);
 }
 .admin__stats dt {
   font-size: var(--step--1);
@@ -287,7 +298,7 @@
   padding: 0.25rem;
   border-radius: 999px;
   background: var(--surface-soft);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line-strong);
 }
 .admin__switch button {
   border: 0;
@@ -306,7 +317,7 @@
 }
 .admin__table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line-strong);
   border-radius: var(--radius-m);
 }
 .admin__table {
@@ -359,8 +370,9 @@
   border-color: color-mix(in srgb, var(--success) 40%, transparent);
 }
 .pill--converted {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent-secondary);
+  background: var(--accent-secondary-soft);
+  border-color: color-mix(in srgb, var(--accent-secondary) 45%, transparent);
 }
 .pill--expired,
 .pill--failed {

@@ -1,4 +1,4 @@
-/* Buttons */
+/* Buttons — Concept 3 crisp ink border + neo-brutalist shadow */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -7,18 +7,18 @@
   min-height: 2.875rem;
   padding: 0.7rem 1.25rem;
   border-radius: 999px;
-  border: 1.5px solid transparent;
-  font-family: var(--font-body);
+  border: 2px solid transparent;
+  font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.14s ease;
 }
 .btn:active {
-  transform: translateY(1px);
+  transform: translate(2px, 2px);
 }
 .btn[disabled],
 .btn[aria-disabled='true'] {
@@ -28,17 +28,33 @@
 .btn--solid {
   background: var(--accent);
   color: var(--on-accent);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-ink-sm);
 }
-.btn--solid:hover {
+.btn--solid:hover:not(:disabled) {
   background: var(--accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--line-strong);
+}
+.btn--solid:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--line-strong);
 }
 .btn--outline {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-ink-sm);
 }
-.btn--outline:hover {
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
+.btn--outline:hover:not(:disabled) {
+  background: var(--accent-secondary-soft);
+  border-color: var(--line-strong);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--line-strong);
+}
+.btn--outline:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--line-strong);
 }
 .btn--ghost {
   color: var(--text);
@@ -68,7 +84,7 @@
   gap: 0.75rem;
   align-items: flex-start;
   padding: 0.85rem 1rem;
-  border: 1.5px dashed var(--line-strong);
+  border: 2px dashed var(--border-subtle);
   border-radius: var(--radius-m);
   background: var(--surface-soft);
   color: var(--text);
@@ -104,19 +120,19 @@
   width: 100%;
   min-height: 2.875rem;
   padding: 0.6rem 0.85rem;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--border-subtle);
   border-radius: var(--radius-s);
   background: var(--surface-raised);
   color: var(--text);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .field__control:hover {
-  border-color: var(--text-muted);
+  border-color: var(--line-strong);
 }
 .field__control:focus-visible {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent);
 }
 .field__control[aria-invalid='true'] {
   border-color: var(--danger);

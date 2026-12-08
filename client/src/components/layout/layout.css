@@ -6,12 +6,13 @@
   color: var(--text);
 }
 .logo__mark {
-  width: 2rem;
-  height: 2rem;
+  width: 2.15rem;
+  height: 2.15rem;
+  filter: drop-shadow(2px 2px 0 var(--line-strong));
 }
 .logo__word {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.375rem;
   letter-spacing: -0.03em;
 }
@@ -21,15 +22,15 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
+  border-bottom: 2px solid var(--line-strong);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .nav--scrolled,
 .nav--open {
-  border-bottom-color: var(--line);
+  border-bottom-color: var(--line-strong);
 }
 .nav__inner {
   height: var(--header-h);
@@ -71,14 +72,16 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  border: 1.5px solid var(--line-strong);
-  background: transparent;
+  border: 2px solid var(--line-strong);
+  background: var(--surface-raised);
   color: var(--text);
   cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.14s ease;
 }
 .theme-toggle:hover,
 .nav__menu-btn:hover {
-  border-color: var(--text-muted);
+  background: var(--surface-soft);
+  transform: translateY(-1px);
 }
 .theme-toggle svg,
 .nav__menu-btn svg {
@@ -137,7 +140,7 @@
 .footer {
   margin-top: var(--section-y);
   background: var(--surface-soft);
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line-strong);
   padding-block: clamp(3rem, 2.5rem + 3vw, 5rem) 2rem;
   font-size: 0.9688rem;
 }
@@ -217,14 +220,19 @@
   gap: 0.5rem;
   padding: 0.75rem 1.1rem 0.75rem 0.9rem;
   border-radius: 999px;
+  border: 2px solid var(--line-strong);
   background: var(--accent);
   color: var(--on-accent);
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 10px 30px -10px rgba(12, 74, 78, 0.6);
+  box-shadow: var(--shadow-ink-sm);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
 }
 .wa-btn:hover {
   background: var(--accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--line-strong);
 }
 .wa-btn svg {
   width: 1.4rem;

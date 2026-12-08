@@ -1,94 +1,134 @@
-/* ---------- Hero ---------- */
+/* ---------- Hero (Concept 3 Sunset Coral & Cobalt) ---------- */
 .hero {
   overflow-x: clip;
-  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5.5rem) clamp(4rem, 3rem + 4vw, 7rem);
+  padding-block: clamp(1rem, 0.8rem + 1.4vw, 2rem) clamp(3rem, 2rem + 3vw, 5rem);
 }
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  gap: clamp(1.75rem, 1rem + 3.2vw, 4rem);
   align-items: center;
+}
+.hero__eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-secondary);
+  color: #ffffff;
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-ink-sm);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
 }
 .hero__title {
   font-size: var(--step-5);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 0.98;
-  max-width: 11ch;
-  font-stretch: 88%;
+  max-width: 11.5ch;
+  font-stretch: 90%;
+}
+.hero__title-accent {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.hero__underline {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.14em;
+  width: 104%;
+  height: 0.24em;
+  z-index: -1;
+  pointer-events: none;
 }
 .hero__lede {
-  margin-top: 1.5rem;
-  max-width: 34rem;
-  font-size: var(--step-1);
-  line-height: 1.5;
+  margin-top: 1.35rem;
+  max-width: 32rem;
+  font-size: var(--step-0);
+  line-height: 1.55;
   color: var(--text-muted);
 }
+.hero__lede strong {
+  color: var(--text);
+}
 .hero__ctas {
-  margin-top: 2rem;
+  margin-top: 1.6rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.hero__fine {
-  margin-top: 1rem;
-  font-size: var(--step--1);
-  color: var(--text-muted);
+.hero__status {
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-m);
+  border: 2px solid var(--line-strong);
+  background: var(--surface-soft);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--text);
 }
+.hero__status-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
 .hero__stage {
   position: relative;
-  padding: clamp(1.5rem, 1rem + 2vw, 3rem) 0 clamp(1.5rem, 1rem + 2vw, 3rem) clamp(0rem, -2rem + 5vw, 3rem);
+  background-color: var(--surface-warm);
+  background-image:
+    linear-gradient(to right, rgba(255, 78, 42, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 78, 42, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border: 2.5px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-ink-lg);
 }
-.hero__slab {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: -50vw;
-  background: var(--surface-warm);
-  border-radius: var(--radius-l) 0 0 var(--radius-l);
+:root[data-theme='dark'] .hero__stage {
+  background-image:
+    linear-gradient(to right, rgba(255, 98, 66, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 98, 66, 0.14) 1px, transparent 1px);
 }
-.hero__paper {
+.hero__stage-clip {
   position: relative;
-  z-index: 1;
-  max-width: 40rem;
-  animation: paper-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-}
-@keyframes paper-in {
-  from {
-    opacity: 0;
-    transform: translateY(28px) rotate(-0.6deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  border-radius: calc(var(--radius-l) - 3px);
+  overflow: hidden;
+  padding: 0.85rem 1.15rem 1rem;
 }
 .hero__doodles {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 4;
 }
 .hero__doodle {
   position: absolute;
-  width: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
   height: auto;
-  --doodle-fill: var(--surface-soft);
 }
 .hero__doodle--coin {
-  top: -2.25rem;
-  right: 1.5rem;
-  transform: rotate(12deg);
+  width: 3.1rem;
+  top: -1.35rem;
+  left: -1.15rem;
+  transform: rotate(-8deg);
+  --doodle-fill: var(--surface-warm);
 }
-.hero__doodle--calc {
-  bottom: -2rem;
-  left: -1.5rem;
-  transform: rotate(-10deg);
-}
-.hero__doodle--scale {
-  bottom: -2.5rem;
-  right: 3rem;
-  width: clamp(4rem, 3rem + 3vw, 6rem);
+.hero__doodle--star {
+  width: 2.5rem;
+  bottom: -1.1rem;
+  right: -1.05rem;
+  transform: rotate(8deg);
 }
 
 @media (max-width: 1024px) {
@@ -98,26 +138,14 @@
   .hero__title {
     max-width: 14ch;
   }
-  .hero__stage {
-    padding-inline: clamp(0.75rem, 3vw, 2rem);
-    margin-inline: calc(-1 * var(--gutter));
-    padding-left: var(--gutter);
-    padding-right: var(--gutter);
-  }
-  .hero__slab {
-    right: 0;
-    border-radius: 0;
-  }
-  .hero__paper {
-    margin-inline: auto;
-  }
-  .hero__doodle--scale {
-    display: none;
-  }
 }
-@media (max-width: 520px) {
-  .hero__doodle--calc {
-    left: 0.25rem;
+@media (max-width: 540px) {
+  .hero__stage-clip {
+    padding: 0.85rem 0.65rem 1rem;
+  }
+  .hero__doodle--coin,
+  .hero__doodle--star {
+    display: none;
   }
 }
 
@@ -202,6 +230,8 @@
 /* ---------- How it works (a real sequence, so numbered) ---------- */
 .steps {
   background: var(--surface-warm);
+  border-top: 2px solid var(--line-strong);
+  border-bottom: 2px solid var(--line-strong);
 }
 .steps__list {
   list-style: none;
@@ -222,10 +252,11 @@
   height: 3.5rem;
   border-radius: 50%;
   background: var(--bg);
-  border: 1.5px solid var(--text);
+  border: 2px solid var(--line-strong);
+  box-shadow: var(--shadow-ink-sm);
   font-family: var(--font-display);
   font-size: var(--step-2);
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 1.25rem;
   position: relative;
   z-index: 1;
@@ -275,8 +306,9 @@
 .pricing__panel {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  border: 1.5px solid var(--text);
+  border: 2px solid var(--line-strong);
   border-radius: var(--radius-l);
+  box-shadow: var(--shadow-ink-lg);
   overflow: hidden;
 }
 .pricing__left {
@@ -330,6 +362,7 @@
 .pricing__right {
   position: relative;
   background: var(--surface-warm);
+  border-left: 2px solid var(--line-strong);
   padding: clamp(1.75rem, 1rem + 3vw, 4rem);
 }
 .pricing__includes-title {
@@ -366,6 +399,10 @@
 @media (max-width: 900px) {
   .pricing__panel {
     grid-template-columns: 1fr;
+  }
+  .pricing__right {
+    border-left: 0;
+    border-top: 2px solid var(--line-strong);
   }
   .pricing__doodle {
     display: none;
